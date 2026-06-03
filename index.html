@@ -174,11 +174,11 @@
         <p class="success-msg">You're the most beautiful person I know.... Sweetest and gorgeous bauni..😊</p>
         
         <div class="media-frame">
-            <img class="cat-gif" src="https://media.tenor.com/O6SgC-z_3isAAAAM/cat-crying.gif" alt="Cute Crying Cat">
+            <img class="cat-gif" src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExazVxeTgzbThhNzMzZG1pdmFqZDQ0ZnlncHpmYjV1Zmtsbjk3aWo4cCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/MDJ9IbxxvDUQM/giphy.gif" alt="Cute Licking Cat">
         </div>
 
         <audio id="bgMusic" loop>
-            <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+            <source src="music.mp3" type="audio/mpeg">
         </audio>
     </div>
 
@@ -216,10 +216,9 @@
             document.getElementById('interactiveScreen').classList.add('hidden');
             document.getElementById('successScreen').classList.remove('hidden');
             
-            // Play the background music safely on user interaction
             const music = document.getElementById('bgMusic');
             music.play().catch(error => {
-                console.log("Audio autoplay prevented. Click anywhere to play music.");
+                console.log("Audio presentation blocked until page focus.");
             });
 
             startHeartRain();
