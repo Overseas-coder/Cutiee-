@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Are you angry with me??</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 50%, #ff8c75 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            padding: 20px;
+        }
+
+        /* Card Container for Success Screen */
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            transition: all 0.4s ease;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .interactive-title {
+            font-size: 32px;
+            color: white;
+            margin-bottom: 5px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .recipient-display {
+            font-size: 24px;
+            color: white;
+            font-weight: bold;
+            margin-bottom: 40px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        /* Flex container to keep buttons neatly stacked/spaced initially */
+        .btn-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            width: 100%;
+            max-width: 300px;
+            margin: 0 auto;
+        }
+
+        .action-btn {
+            padding: 14px 40px;
+            border-radius: 25px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            width: 180px;
+        }
+
+        #noBtn {
+            background-color: #fff;
+            color: #ff477e;
+            z-index: 10;
+        }
+
+        #yesBtn {
+            background-color: rgba(255, 255, 255, 0.3);
+            color: white;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,255,255,0.5);
+            /* Smooth transition so it looks like it glides away */
+            transition: transform 0.2s ease; 
+        }
+
+        .hint-text {
+            color: white;
+            font-size: 14px;
+            margin-top: 30px;
+            font-style: italic;
+            min-height: 20px;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+        }
+
+        /* Success Screen Styling */
+        .success-title {
+            font-size: 32px;
+            color: #ff477e;
+            margin-bottom: 15px;
+        }
+        
+        .success-msg {
+            color: #555;
+            font-size: 16px;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .cat-gif {
+            width: 80%;
+            max-width: 200px;
+            border-radius: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="interactiveScreen" style="text-align: center; width: 100%; max-width: 500px;">
+        <h1 class="interactive-title">Are you angry with me??</h1>
+        <div class="recipient-display">Yashi 💖</div>
+        
+        <div class="btn-container">
+            <button id="noBtn" class="action-btn" onclick="showSuccess()">No 🥺</button>
+            <button id="yesBtn" class="action-btn">Yes 😏</button>
+        </div>
+        <div id="hintText" class="hint-text"></div>
+    </div>
+
+    <div id="successScreen" class="card hidden">
+        <h2 class="success-title">Yay! I knew it! ❤️</h2>
+        <p class="success-msg">You're the most beautiful person I know.... Sweetest and gorgeous bauni..😊</p>
+        <img class="cat-gif" src="https://media.tenor.com/w9fB_T1z67wAAAAM/cat-sad.gif" alt="Cute Cat">
+    </div>
+
+    <script>
+        const yesHints = [
+            "Come on, just press No na... 🥺",
+            "The 'Yes' button ran away because it knows you aren't angry! 😂",
+            "Try hitting No... it's much easier 😜",
+            "Even the button doesn't want you to say Yes 💀",
+            "Bro, the Yes button is literally running for its life 😭"
+        ];
+        
+        let hintIndex = 0;
+
+        window.onload = function() {
+            const yesBtn = document.getElementById('yesBtn');
+
+            function moveYesButton() {
+                // Generate a random shift up/down and left/right between -120px and 120px
+                // Using offsets ensures it stays near the action area but impossible to catch
+                const x = (Math.random() - 0.5) * 240;
+                const y = (Math.random() - 0.5) * 240;
+
+                // Apply the movement using CSS translate
+                yesBtn.style.transform = `translate(${x}px, ${y}px)`;
+
+                // Update text hints
+                document.getElementById('hintText').innerText = yesHints[hintIndex];
+                hintIndex = (hintIndex + 1) % yesHints.length;
+            }
+
+            // Triggers for Desktop mouse over
+            yesBtn.addEventListener('mouseover', moveYesButton);
+            
+            // Triggers for Mobile taps safely without triggering clicks
+            yesBtn.addEventListener('touchstart', function(e) {
+                e.preventDefault();
+                moveYesButton();
+            });
+        };
+
+        function showSuccess() {
+            document.getElementById('interactiveScreen').classList.add('hidden');
+            document.getElementById('successScreen').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
